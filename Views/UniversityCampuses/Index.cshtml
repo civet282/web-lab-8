@@ -1,0 +1,53 @@
+﻿@model IEnumerable<lab_7.Models.UniversityCampus>
+
+@{
+    ViewBag.Title = "Campus Management";
+}
+
+<h2>Campus List</h2>
+
+<p>
+    @Html.ActionLink("Create New Campus", "Create")
+</p>
+
+@foreach (var campus in Model)
+{
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h3 class="panel-title">
+                Campus ID: @campus.ID - @campus.Name
+                <span class="badge">@campus.Students.Count students</span>
+            </h3>
+        </div>
+        <div class="panel-body">
+            <h4>Students at this campus:</h4>
+            <table class="table table-condensed">
+                <tr>
+                    <th>Student ID</th>
+                    <th>Name</th>
+                    <th>Address</th>
+                </tr>
+                @foreach (var student in campus.Students)
+                {
+                    <tr>
+                        <td>@student.ID</td>
+                        <td>@student.Name</td>
+                        <td>@student.Address</td>
+                    </tr>
+                }
+                @if (campus.Students.Count == 0)
+                {
+                    <tr>
+                        <td colspan="3" class="text-muted">No students at this campus</td>
+                    </tr>
+                }
+            </table>
+
+            <div>
+                @Html.ActionLink("Edit", "Edit", new { id = campus.ID }) |
+                @Html.ActionLink("Details", "Details", new { id = campus.ID }) |
+                @Html.ActionLink("Delete", "Delete", new { id = campus.ID })
+            </div>
+        </div>
+    </div>
+}

@@ -1,0 +1,67 @@
+﻿@model lab_7.Models.ViewModel
+
+@{
+    ViewBag.Title = "Students";  // Setting the title of the page to "Students"
+}
+
+<h2>Students</h2>
+
+<!-- Search form to filter students by name and campus -->
+@using (Html.BeginForm())  // Begin the form to submit search data
+{
+    <div>
+        <!-- Input field for searching student by name -->
+        <label for="searchString">Student Name:</label>
+        @Html.TextBox("searchString", Model.SearchString, new { placeholder = "Enter student name" })  <!-- Textbox for student name search -->
+    </div>
+    <div>
+        <!-- Dropdown list to select campus -->
+        <label for="campusID">Select Campus:</label>
+        @Html.DropDownList("campusID", new SelectList(Model.Campuses, "ID", "Name", Model.CampusID), "Select Campus")  <!--Dropdown for campus selection -->
+    </div>
+    <div>
+        <!-- Submit button for the search form -->
+        <button type="submit">Search</button>
+    </div>
+}
+
+<!-- Link to navigate to the 'Create New' page -->
+<p>
+    @Html.ActionLink("Create New", "Create")  <!-- Link to create a new student -->
+</p>
+
+<!-- Table displaying the list of students after filtering -->
+<table class="table">
+    <thead>
+        <tr>
+            <!-- Table headers for the student details -->
+            <th>@Html.DisplayNameFor(model => model.Students.First().ID)</th>  <!-- Display ID column header -->
+            <th>@Html.DisplayNameFor(model => model.Students.First().Name)</th>  <!-- Display Name column header -->
+            <th>@Html.DisplayNameFor(model => model.Students.First().Address)</th>  <!-- Display Address column header -->
+            <th>@Html.DisplayNameFor(model => model.Students.First().Campus)</th>  <!-- Display Campus column header -->
+            <th></th>  <!-- Empty column for action links (Edit, Details, Delete) -->
+        </tr>
+    </thead>
+    <tbody>
+        <!-- Loop through each student in the list and display their details -->
+        @foreach (var item in Model.Students)
+        {
+            <tr>
+                <!-- Display student ID -->
+                <td>@Html.DisplayFor(modelItem => item.ID)</td>
+                <!-- Display student Name -->
+                <td>@Html.DisplayFor(modelItem => item.Name)</td>
+                <!-- Display student Address -->
+                <td>@Html.DisplayFor(modelItem => item.Address)</td>
+                <!-- Display student Campus -->
+                <td>@Html.DisplayFor(modelItem => item.Campus)</td>
+                <td>
+                    <!-- Action links for Edit, Details, and Delete actions -->
+                    @Html.ActionLink("Edit", "Edit", new { id = item.ID }) |  <!-- Link to edit student -->
+                    @Html.ActionLink("Details", "Details", new { id = item.ID }) |  <!-- Link to view student details -->
+                    @Html.ActionLink("Delete", "Delete", new { id = item.ID })  <!-- Link to delete student -->
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
